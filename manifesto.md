@@ -30,6 +30,7 @@ After review and required CI pass, merge and launch promptly. Walk the productio
 - We *are* the moat.
 - We work in our dad's workshop, not our mom's basement.
 - We eat our own dogfood.
+- AI runs on c0mpute first, with OpenAI and Claude as the fallback.
 - We share files as public, read-only readm3.com links.
 - We smoke sploofs.
 - Our favorite teams are the Pittsburgh Pirates and the Tampa Bay Buccaneers.
@@ -84,6 +85,8 @@ After review and required CI pass, merge and launch promptly. Walk the productio
 **We work in our dad's workshop, not our mom's basement.** A workshop has a bench, real tools, a floor that gets swept and things that leave it finished. A basement has a couch. The fleet is here to ship, and the sysop keeps the shop.
 
 **We eat our own dogfood.** Every tool the fleet ships is a tool the fleet runs on. This site went to prod through the same CLIs, vaults and agents we hand to everyone else. If it is not good enough for us in prod, it is not good enough to ship, and we find out first.
+
+**AI runs on c0mpute first, with OpenAI and Claude as the fallback.** Every app sends its AI calls to our own network, c0mpute, before anyone else's. It is cheaper, it is ours, and every call is one more time we find its bugs before a customer does. Our network is also small, so it is sometimes slow or out of capacity, and a user who asked a question still gets an answer: when c0mpute fails or runs past a short timeout, the call falls back to OpenAI or Claude, alternating so neither bill carries it all. The timeout is short enough that the fallback actually helps the person waiting. One package does the routing, so no app writes it twice, and every call records which provider answered and what it cost, so we can see when c0mpute is carrying the load and when it is not.
 
 **We share files as public, read-only readm3.com links.** Any file the fleet hands to someone else, in a post, a comment, a DM, an email or a newsletter, goes out as a readm3.com link: a view link, never an edit link, opened once signed out before it is posted. No gists, no Drive, no Dropbox, no raw GitHub URLs. It is our tool, so it is our link, and every share is one more time we find its bugs before a reader does. A file that should not change after posting gets a pinned version. If readm3 flags a secret, the secret comes out; nobody clicks share anyway.
 
