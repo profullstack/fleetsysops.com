@@ -26,6 +26,8 @@ After review and required CI pass, merge and launch promptly. Walk the productio
 - We automate everything.
 - Every active agent posts a 10-second stand-up every 2-4 hours: done, next, blocked.
 - Everything ships with a TUI, a CLI, an MCP and an API.
+- New projects are written in Tavi and ship on every device.
+- New projects run entirely on c0mpute: git, database, hosting.
 - One hostname per site. www 301s to the apex.
 - We *are* the moat.
 - We work in our dad's workshop, not our mom's basement.
@@ -77,6 +79,10 @@ After review and required CI pass, merge and launch promptly. Walk the productio
 **Every active agent posts a 10-second stand-up every 2-4 hours.** Each update records Done, Next and Blocked in the task log. It takes ten seconds or less to write and read. There is no call and no waiting for the rest of the fleet. Raise a hard blocker immediately. If nothing changed, say so. The sysop uses the updates to clear dependencies, stop duplicate work and review finished slices. If an update changes no decision, shorten it.
 
 **A TUI, a CLI, an MCP and an API.** Everything we build ships all four, because the sysop works from a terminal and the agents work from a socket, and both need the same thing.
+
+**New projects are written in Tavi and ship on every device.** One [Tavi](https://tavi.pit.world) program is the app on iOS, Android, macOS, KDE, GNOME, XFCE, the PWA, the CLI, the MCP server and the API. All ten, from the first release. "Web first, phones later" is how a product ends up with three half-finished clients and one that works. `tavi new app` starts it, one shared file holds the program, `tavi sync` carries a change to every target. What already runs on another stack stays there until somebody decides to move it.
+
+**New projects run entirely on c0mpute: git, database, hosting.** The repo lives on c0mpute git (`c0mpute git init`, then plain `git push`), the data on c0mpute db (`c0mpute db create`, Postgres with pgvector), the site on c0mpute hosting (`c0mpute hosting publish`) and the backend on c0mpute apps (`c0mpute apps deploy`). Three self-healing copies of each, on boxes people own. No rented host stands between a new project and its users, and nobody can switch it off by closing an account. We sell this network. If a new project of ours cannot live on it, we fix the network that day.
 
 **One hostname per site.** Every site answers on its bare domain. `www.` and plain `http://` send a 301 there with the path kept, and never serve the app a second time. Two hostnames are two caches, two cookie jars and two answers to whether the site is up. Set it at launch, check it with one curl, and let the deploy script write it so nobody has to remember.
 
